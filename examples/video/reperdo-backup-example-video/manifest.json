@@ -1,0 +1,42 @@
+{
+  "songs": {
+    "33333333-3333-4333-8333-333333333333": {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "title": "Quiet Hands Study",
+      "lyrics": "Count the quiet hands\nOne and two and three",
+      "chordSections": [],
+      "attachments": [
+        {
+          "id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+          "relativePath": "attachments/33333333-3333-4333-8333-333333333333/cccccccc-cccc-4ccc-8ccc-cccccccccccc.mp4",
+          "type": "video",
+          "displayName": "quiet-hands-study.mp4",
+          "soundtrackRelativePath": "attachments/33333333-3333-4333-8333-333333333333/cccccccc-cccc-4ccc-8ccc-cccccccccccc.soundtrack.m4a"
+        }
+      ],
+      "isFavorite": false,
+      "transposeSemitones": 0,
+      "practicePitchSemitones": 0,
+      "practiceTimeStretchPercent": 100,
+      "practiceTransposeLinkedToChords": false,
+      "metadata": {
+        "type": "Study",
+        "timeSignature": "4/4"
+      }
+    }
+  },
+  "playlists": [],
+  "songSets": {},
+  "songTypes": [
+    "Study"
+  ],
+  "reperdoBackupContent": {
+    "v": 1,
+    "includeVisual": true,
+    "audioScope": "both",
+    "includePdfAnnotationSidecars": true,
+    "includeVideo": true,
+    "manual": true,
+    "manualMode": "all"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/reperdo-backup/manifest.schema.json",
+  "title": "ReperDo backup manifest.json (minimal)",
+  "description": "Minimal library payload. songs is a map; each map key must equal that song's id. Playlist and song-set ids must resolve.",
+  "type": "object",
+  "required": ["songs"],
+  "properties": {
+    "songs": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/song" }
+    },
+    "playlists": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/playlist" }
+    },
+    "songSets": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/songSet" }
+    },
+    "songTypes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reperdoBackupContent": { "type": "object" }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "song": {
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "youtubeUrl": { "type": ["string", "null"] },
+        "lyrics": { "type": "string" },
+        "isFavorite": { "type": "boolean" },
+        "transposeSemitones": { "type": "integer" },
+        "practicePitchSemitones": { "type": "integer" },
+        "practicePitchCents": { "type": "integer" },
+        "practiceTimeStretchPercent": { "type": "integer" },
+        "practiceTransposeLinkedToChords": { "type": "boolean" },
+        "metadata": { "$ref": "#/$defs/metadata" },
+        "chordSections": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/chordSection" }
+        },
+        "attachments": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/attachment" }
+        },
+        "stageScoreAttachmentId": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "type": { "type": ["string", "null"] },
+        "artist": { "type": ["string", "null"] },
+        "timeSignature": { "type": ["string", "null"] },
+        "accentPatternText": { "type": ["string", "null"] },
+        "keySignature": { "type": ["string", "null"] },
+        "tempo": { "type": ["string", "null"] },
+        "composer": { "type": ["string", "null"] },
+        "lyricist": { "type": ["string", "null"] },
+        "movement": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "chordSection": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "chordText": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "attachment": {
+      "type": "object",
+      "required": ["id", "relativePath"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "relativePath": {
+          "type": "string",
+          "pattern": "^attachments/"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["image", "pdf", "musicXml", "audio", "multitrack", "video"]
+        },
+        "displayName": { "type": "string" },
+        "audioSource": {
+          "type": "string",
+          "enum": [
+            "imported",
+            "practiceRecording",
+            "practiceExport",
+            "scorePlaybackExport"
+          ]
+        },
+        "invertColors": { "type": "boolean" },
+        "soundtrackRelativePath": {
+          "type": "string",
+          "pattern": "^attachments/"
+        },
+        "videoPitchSemitones": { "type": "integer" },
+        "videoPitchCents": { "type": "integer" },
+        "videoTempoPercent": { "type": "integer" }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": { "type": { "const": "video" } },
+            "required": ["type"]
+          },
+          "then": {
+            "required": ["soundtrackRelativePath"]
+          }
+        }
+      ]
+    },
+    "playlist": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "isFavorite": { "type": "boolean" },
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/playlistEntry" }
+        },
+        "songIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "playlistEntry": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "type": { "type": "string", "enum": ["song", "songSet", "section"] },
+        "id": { "type": "string" },
+        "notes": { "type": "string" },
+        "title": { "type": "string" },
+        "songNotes": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "songSet": {
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "songIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "isFavorite": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.partial
+/dist/
+/out/
+/work/
+/examples/.build/
+*.log
+.idea/
+.vscode/

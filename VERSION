@@ -1,0 +1,6 @@
+specVersion: 1.0.0
+formatId: reperdo-backup
+formatVersionWithoutVideo: 1
+formatVersionWithVideo: 2
+reperdoAppChecked: 1.2.1+20
+notes: Current bundle uses backup.reperdobackup + manifest.json + attachment ZIP part(s). Legacy .reperdobackup and legacy single ZIP remain import-compatible.

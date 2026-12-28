@@ -1,0 +1,47 @@
+{
+  "format": "reperdo-backup",
+  "formatVersion": 1,
+  "bundleId": "20261228T131903112Z-ed81",
+  "createdAt": "2026-12-28T13:19:03.112Z",
+  "appVersion": "0",
+  "appBuild": "0",
+  "platform": "darwin",
+  "deviceLabel": "reperdo-backup-format-packer",
+  "attachmentScope": {
+    "kind": "manual",
+    "manualMode": "all",
+    "includeVisual": true,
+    "audioScope": "both",
+    "includePdfAnnotationSidecars": true,
+    "includeVideo": false
+  },
+  "manifest": {
+    "fileName": "manifest.json",
+    "sizeBytes": 1267,
+    "sha256": "2c34ca637784592fc6f02d3ea991e0483a5355d11288a0c84762a59034e628ba"
+  },
+  "libraryFingerprint": "54192e7589f267d389a17485f57b020f8d207f34268783fc6dafb9f5c496ce18",
+  "totalSizeBytes": 1289,
+  "totalParts": 1,
+  "parts": [
+    {
+      "index": 1,
+      "fileName": "reperdo-backup-example-metadata.zip",
+      "sizeBytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "attachments": []
+    }
+  ],
+  "library": {
+    "songs": 1,
+    "songSets": 0,
+    "playlists": 1,
+    "attachments": {
+      "images": 0,
+      "pdfs": 0,
+      "audio": 0,
+      "musicXml": 0
+    },
+    "attachmentBytes": 0
+  }
+}

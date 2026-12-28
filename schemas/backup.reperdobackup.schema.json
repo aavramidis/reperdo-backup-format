@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/reperdo-backup/backup.reperdobackup.schema.json",
+  "title": "ReperDo backup control file",
+  "description": "Shape of backup.reperdobackup (or legacy .reperdobackup). Hash and size fields must still match files on disk.",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "bundleId",
+    "createdAt",
+    "manifest",
+    "totalParts",
+    "parts"
+  ],
+  "properties": {
+    "format": { "const": "reperdo-backup" },
+    "formatVersion": { "type": "integer", "minimum": 1, "maximum": 2 },
+    "bundleId": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "minLength": 1 },
+    "appVersion": { "type": "string" },
+    "appBuild": { "type": "string" },
+    "platform": { "type": "string" },
+    "deviceLabel": { "type": "string" },
+    "attachmentScope": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["manual", "auto"] },
+        "manualMode": {
+          "type": "string",
+          "enum": ["all", "visualOnly", "audioOnly", "none"]
+        },
+        "autoTier": {
+          "type": "string",
+          "enum": ["resume", "debounced", "periodic"]
+        },
+        "includeVisual": { "type": "boolean" },
+        "audioScope": {
+          "type": "string",
+          "enum": ["none", "importedOnly", "recordingsOnly", "both"]
+        },
+        "includePdfAnnotationSidecars": { "type": "boolean" },
+        "includeVideo": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "manifest": {
+      "type": "object",
+      "required": ["fileName", "sizeBytes", "sha256"],
+      "properties": {
+        "fileName": { "type": "string", "const": "manifest.json" },
+        "sizeBytes": { "type": "integer", "minimum": 0 },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": true
+    },
+    "libraryFingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "totalSizeBytes": { "type": "integer", "minimum": 0 },
+    "totalParts": { "type": "integer", "minimum": 1 },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["index", "fileName", "sizeBytes", "sha256", "attachments"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 1 },
+          "fileName": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^/\\\\]+\\.zip$"
+          },
+          "sizeBytes": { "type": "integer", "minimum": 0 },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^attachments/"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "library": {
+      "type": "object",
+      "properties": {
+        "songs": { "type": "integer", "minimum": 0 },
+        "songSets": { "type": "integer", "minimum": 0 },
+        "playlists": { "type": "integer", "minimum": 0 },
+        "attachments": {
+          "type": "object",
+          "properties": {
+            "images": { "type": "integer", "minimum": 0 },
+            "pdfs": { "type": "integer", "minimum": 0 },
+            "audio": { "type": "integer", "minimum": 0 },
+            "musicXml": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": true
+        },
+        "attachmentBytes": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

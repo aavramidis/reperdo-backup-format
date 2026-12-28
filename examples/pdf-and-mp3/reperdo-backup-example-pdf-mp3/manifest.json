@@ -1,0 +1,68 @@
+{
+  "songs": {
+    "22222222-2222-4222-8222-222222222222": {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "title": "Harbor Lantern",
+      "lyrics": "Harbor lantern, hold the dark\nGuide the small boat to the quay",
+      "chordSections": [
+        {
+          "name": "Verse",
+          "chordText": "Am F C G"
+        },
+        {
+          "name": "Chorus",
+          "chordText": "C G Am F"
+        }
+      ],
+      "attachments": [
+        {
+          "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "relativePath": "attachments/22222222-2222-4222-8222-222222222222/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.pdf",
+          "type": "pdf",
+          "displayName": "harbor-lantern-chart.pdf"
+        },
+        {
+          "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "relativePath": "attachments/22222222-2222-4222-8222-222222222222/bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb.mp3",
+          "type": "audio",
+          "displayName": "harbor-lantern-ref.mp3",
+          "audioSource": "imported"
+        }
+      ],
+      "isFavorite": true,
+      "transposeSemitones": 0,
+      "practicePitchSemitones": 0,
+      "practiceTimeStretchPercent": 100,
+      "practiceTransposeLinkedToChords": false,
+      "stageScoreAttachmentId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "metadata": {
+        "type": "Ballad",
+        "keySignature": "Am",
+        "timeSignature": "3/4"
+      }
+    }
+  },
+  "playlists": [],
+  "songSets": {
+    "dddddddd-dddd-4ddd-8ddd-dddddddddddd": {
+      "id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+      "title": "One-song set",
+      "songIds": [
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "isFavorite": false
+    }
+  },
+  "songTypes": [
+    "Ballad"
+  ],
+  "reperdoBackupContent": {
+    "v": 1,
+    "includeVisual": true,
+    "audioScope": "both",
+    "includePdfAnnotationSidecars": true,
+    "includeVideo": false,
+    "manual": true,
+    "manualMode": "all"
+  }
+}
